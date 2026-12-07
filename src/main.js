@@ -1,79 +1,145 @@
-
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// SCENE
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x050807);
-const bgTexture = new THREE.TextureLoader().load('textures/bg.jpg');
-// CAMERA
-const camera = new THREE.PerspectiveCamera(
-  75,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
-);
-camera.position.set(1, 1, 3);
 
-// RENDERER
+const bgTexture = new THREE.TextureLoader().load('/textures/bg.jpg');
+bgTexture.colorSpace = THREE.SRGBColorSpace;
+scene.background = bgTexture;
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  window.innerWidth / window.innerHeight,
+  0.5,
+  100
+);
+camera.position.set(1, -1.35, 9.45);
+camera.lookAt(0, 0, 2);
+
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 document.body.appendChild(renderer.domElement);
 
-// LIGHTING
-const ambient = new THREE.AmbientLight(0xffffff, 2);
-scene.add(ambient);
 
-const greenLight = new THREE.PointLight(0x00ff44, 30);
-greenLight.position.set(2, 3, 4);
+scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+
+const sun = new THREE.DirectionalLight(0xffffff, 2);
+sun.position.set(4, 6, 5);
+scene.add(sun);
+
+const greenLight = new THREE.PointLight(0x36ff79, 40);
+greenLight.position.set(-3, 2, -2);
 scene.add(greenLight);
 
-// LOAD DOCTOR DOOM
-const loader = new GLTFLoader();
+const doomGroup = new THREE.Group();
+scene.add(doomGroup);
 
-loader.load(
+
+const ringRadius = 3.145;
+
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(ringRadius, 0.02, 8, 120),
+  new THREE.MeshBasicMaterial({ color: 0x36ff79 })
+);
+ring.rotation.x = Math.PI / 2;
+doomGroup.add(ring);
+
+
+const orbGeometry = new THREE.SphereGeometry(0.07, 12, 12);
+const orbMaterial = new THREE.MeshBasicMaterial({ color: 0xbaffd0 });
+const orbs = [];
+
+for (let i = 0; i < 7; i += 1) {
+  const orb = new THREE.Mesh(orbGeometry, orbMaterial);
+  doomGroup.add(orb);
+  orbs.push(orb);
+}
+
+const loading = document.getElementById('loading');
+const loadBar = document.getElementById('load-bar');
+
+new GLTFLoader().load(
   '/models/doom.glb',
+
   (gltf) => {
     const doom = gltf.scene;
 
-    const box = new THREE.Box3().setFromObject(doom);
-    const size = box.getSize(new THREE.Vector3());
+    const size = new THREE.Box3().setFromObject(doom).getSize(new THREE.Vector3());
+    doom.scale.setScalar(6 / size.y);
 
-    if (size.y > 0) {
-      doom.scale.setScalar(5 / size.y);
-    }
-
-    const center = new THREE.Box3()
-      .setFromObject(doom)
-      .getCenter(new THREE.Vector3());
-
+    const center = new THREE.Box3().setFromObject(doom).getCenter(new THREE.Vector3());
     doom.position.sub(center);
 
-    scene.add(doom);
-
-   
+    doomGroup.add(doom);
+    loading.classList.add('hidden');
   },
-  undefined,
+
+
+  (event) => {
+    if (event.total > 0) {
+      loadBar.style.width = `${(event.loaded / event.total) * 100}%`;
+    }
+  },
+
   (error) => {
-    console.error('Model loading error:', error);
+    console.error('There is an issue to load the model:', error);
+    loading.querySelector('p').textContent = 'There is an issue to load the model.';
   }
 );
+///audio
+const audio = document.getElementById('bgaudio');
+let audioStarted = false;
+
+function startAudio() {
+  if (audioStarted) return;
+
+  audio.play().then(() => {
+    audioStarted = true;
+    document.removeEventListener('pointerdown', startAudio);
+    document.removeEventListener('touchstart', startAudio);
+    document.removeEventListener('click', startAudio);
+    document.removeEventListener('keydown', startAudio);
+  }).catch(() => {});
+}
+
+document.addEventListener('pointerdown', startAudio);
+document.addEventListener('touchstart', startAudio, { passive: true });
+document.addEventListener('click', startAudio);
+document.addEventListener('keydown', startAudio);
 
 
+function resize() {
+  const mobile = window.innerWidth < 900;
 
-// ANIMATION
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  doomGroup.position.x = mobile ? 0 : 1.8;
+  doomGroup.scale.setScalar(mobile ? 0.8 : 1);
+  camera.position.z = mobile ? 10.5 : 8.5;
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+
+const clock = new THREE.Clock();
+
 function animate() {
-  
   requestAnimationFrame(animate);
+
+  const time = clock.getElapsedTime();
+
+  doomGroup.rotation.y = time * 0.2;
+
+  orbs.forEach((orb, index) => {
+    const angle = time * 0.4 + (index / orbs.length) * Math.PI * 2;
+    orb.position.x = Math.cos(angle) * ringRadius;
+    orb.position.z = Math.sin(angle) * ringRadius;
+  });
+
   renderer.render(scene, camera);
 }
 
 animate();
-
-// RESIZE
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});

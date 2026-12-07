@@ -1,29 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DOOM</title>
-  <styletyle>
-    rgin: 0;
-      overflow: hidden;
-      background: #050807;
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100vh;
-    }
-  </styletyle>
+  <title>Doctor Doom</title>
+  <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+  <div class="shade"></div>
+  <audio id="bgaudio" preload="auto" loop>
+    <source src="doom.mp3" type="audio/mpeg">
+  </audio>
+  <div id="loading">
+    <p>Loading Doctor Doom...</p>
+    <div class="bar"><span id="load-bar"></span></div>
+  </div>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Marvel Studios · 2026</p>
+      <h1>Doctor<br><span>Doom</span></h1>
+      <p class="subtitle">Victor Von Doom X Sovereign of Latveria</p>
+    </section>
 
-<h1>
+
+    <section>
+      <h2>Who is Doctor Doom?</h2>
+      <p>Victor Von Doom is a scientific genius and a master of the mystic arts, and the armored ruler of Latveria. Scarred by his own experiments, he hides behind an iron mask and believes the world belongs to him.
+      </p>
+      <br>
+      <h2>Abilities</h2>
+      <ul>
+<p><li>intellect</li>
+<br>
+<li> Proficient scientist</li>
+<br>
+<li>Engineer and sorcerer</li>
+<br>
+<li>Skilled hand-to-hand combatant</li>
+<br>
+<li>Superhuman strength and durability</li>
+<br>
+<li>Flight</li></p>
+
+       </ul>
 
 
-doctor doom
-</h1>
+    </section>
+
+    <section>
+      <h2>Avengers: Doomsday</h2>
+      <p>Robert Downey Jr. returns to the MCU as Victor Von Doom. Heroes from three universes must unite against him when the movie arrives in theaters.</p>
+      <p class="release">December 18, 2026</p>
+    </section>
+
+    <footer>
+      <p>Model Credit Goes To: “Victor Von Doom / Doomsday” by Lil Mesh on Sketchfab</p>
+      <p>This is a fan-made landing page of Doctor Doom using three-js</p>
+
+    </footer>
+  </main>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

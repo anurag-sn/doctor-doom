@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // SCENE
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x050807);
-
+const bgTexture = new THREE.TextureLoader().load('textures/bg.jpg');
 // CAMERA
 const camera = new THREE.PerspectiveCamera(
   75,
@@ -13,7 +13,7 @@ const camera = new THREE.PerspectiveCamera(
   0.1,
   1000
 );
-camera.position.set(0, 1, 7);
+camera.position.set(1, 1, 3);
 
 // RENDERER
 const renderer = new THREE.WebGLRenderer({ antialias: true });

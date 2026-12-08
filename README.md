@@ -1,7 +1,7 @@
 # Doctor Doom
 
 A fan-made 3D landing page for Doctor Doom, built with Three.js and Vite .
-Use AI to debug the code and learning new libray
+Use AI to debug the code and learning a new libray
 ## Features
 
 - Doctor Doom 3D model

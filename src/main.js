@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const scene = new THREE.Scene();
 
-const releaseDate = new Date("December 18, 2026 00:00:00").getTime();
+const releaseDate = new Date('December 18, 2026 00:00:00').getTime(); // countdown setFromObject
 
 const bgTexture = new THREE.TextureLoader().load('/textures/bg.jpg');
 bgTexture.colorSpace = THREE.SRGBColorSpace;
@@ -26,7 +26,7 @@ document.body.appendChild(renderer.domElement);
 
 scene.add(new THREE.AmbientLight(0xffffff, 1.4));
 
-const sun = new THREE.DirectionalLight(0xffffff, 2);
+const sun = new THREE.DirectionalLight(0xffffff, 3);
 sun.position.set(4, 6, 5);
 scene.add(sun);
 
@@ -45,7 +45,7 @@ const timer = setInterval(() => {
 
   if (distance <= 0) {
     clearInterval(timer);
-    document.getElementById("doom-countdown").innerHTML = "<h3>DOOMSDAY IS HERE</h3>";
+    document.getElementById('doom-countdown').innerHTML = '<h3>DOOMSDAY IS HERE</h3>';
     return;
   }
 
@@ -57,12 +57,14 @@ const timer = setInterval(() => {
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
   document.getElementById("days").innerText = String(days).padStart(2, "0");
+
+
   document.getElementById("hours").innerText = String(hours).padStart(2, "0");
   document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
   document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
 }, 1000);
 
-const ringRadius = 3.145;
+const ringRadius = 4.1045;
 
 const ring = new THREE.Mesh(
   new THREE.TorusGeometry(ringRadius, 0.02, 8, 120),

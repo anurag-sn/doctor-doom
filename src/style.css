@@ -55,6 +55,40 @@ main {
 }
 
 
+
+.countdown-box {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.time-unit {
+  background: rgba(10, 25, 15, 0.8);
+  border: 1px solid #2ecc71;
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 60px;
+  box-shadow: 0 0 10px rgba(46, 204, 113, 0.25);
+}
+
+.time-unit span {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2ecc71;
+}
+
+.time-unit small {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: #cccccc;
+}
+
+
+
+
+
 section {
   display: flex;
   flex-direction: column;
